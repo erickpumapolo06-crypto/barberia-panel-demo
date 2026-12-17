@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería Demo | Panel de administración</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="demo-ribbon">MODO DEMOSTRACIÓN · DATOS FICTICIOS</div>
+
+    <!-- PANTALLA DE BIENVENIDA MODELO 1 -->
+    <section id="welcomeScreen" class="welcome-screen" aria-label="Bienvenida al panel de administración">
+        <div class="welcome-photo" role="img" aria-label="Interior de una barbería moderna"></div>
+
+        <div class="welcome-content">
+            <div class="welcome-brand">
+                <div class="welcome-logo" aria-hidden="true">✂</div>
+                <h1>BARBER PANEL</h1>
+                <p class="welcome-subtitle">Panel de administración</p>
+            </div>
+
+            <div class="welcome-message">
+                <h2>¡Bienvenido!</h2>
+                <p>
+                    Ingresa para gestionar tus citas,
+                    <br class="desktop-break">
+                    clientes y servicios.
+                </p>
+            </div>
+
+            <button id="enterPanelButton" class="welcome-button" type="button">
+                <span>Ingresar al panel</span>
+                <span class="welcome-arrow" aria-hidden="true">→</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- PANEL ADMINISTRATIVO ORIGINAL -->
+    <div id="adminPanel" class="admin-panel" hidden>
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">B</div>
+                <div>
+                    <h2>Barbería Demo</h2>
+                    <span>Panel de administración</span>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#" class="nav-link active" data-view="appointments">📅 Citas</a>
+                <a href="#" class="nav-link" data-view="clients">👥 Clientes</a>
+                <a href="#" class="nav-link" data-view="settings">⚙️ Configuración</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <span class="status-dot"></span>
+                <span>Panel conectado</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+    <div>
+        <h1 id="pageTitle">Panel de citas</h1>
+        <p id="pageDescription">Administra las reservas de tu barbería.</p>
+    </div>
+
+    <div class="topbar-actions">
+
+        <div class="barber-profile">
+            <div class="avatar">B</div>
+            <span>Barbero</span>
+        </div>
+
+        <button id="exitPanelButton" class="exit-panel-button" type="button">
+            <span class="exit-icon">↪</span>
+            <span>Salir</span>
+        </button>
+
+    </div>
+</header>
+                
+
+            <!-- VISTA DE CITAS -->
+            <div id="appointmentsView">
+
+                <section class="dashboard">
+                    <div class="summary-card">
+                        <span>Citas de hoy</span>
+                        <strong id="todayCount">0</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>Próximas citas</span>
+                        <strong id="upcomingCount">0</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>Agenda</span>
+                        <strong id="agendaStatus">Abierta</strong>
+                    </div>
+                </section>
+
+                <section class="appointments-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Control de agenda</h2>
+                            <p>Administra si la barbería acepta nuevas reservas.</p>
+                        </div>
+
+                        <button id="toggleAgendaButton" type="button">Cerrar agenda</button>
+                    </div>
+                </section>
+
+                <section class="appointments-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Reservas</h2>
+                            <p>Consulta y administra tus citas.</p>
+                        </div>
+
+                        <button id="refreshButton">Actualizar</button>
+                    </div>
+
+                    <div id="message" class="message"></div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Teléfono</th>
+                                    <th>Servicio</th>
+                                    <th>Fecha</th>
+                                    <th>Hora</th>
+                                    <th>Precio</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="appointmentsTable">
+                                <tr>
+                                    <td colspan="8">Cargando citas...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VISTA DE CLIENTES -->
+            <div id="clientsView" hidden>
+
+                <section class="appointments-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Clientes registrados</h2>
+                            <p>Consulta la información de tus clientes.</p>
+                        </div>
+
+                        <button id="refreshClientsButton">Actualizar</button>
+                    </div>
+
+                    <div id="clientsMessage" class="message"></div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre del cliente</th>
+                                    <th>Teléfono</th>
+                                    <th>Fecha de registro</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="clientsTable">
+                                <tr>
+                                    <td colspan="4">Cargando clientes...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VISTA DE CONFIGURACIÓN -->
+            <div id="settingsView" hidden>
+
+                <section class="appointments-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Datos de la barbería</h2>
+                            <p>Administra la información general de tu negocio.</p>
+                        </div>
+                    </div>
+
+                    <form id="settingsForm">
+
+                        <div class="form-group">
+                            <label for="businessName">Nombre de la barbería</label>
+                            <input
+                                type="text"
+                                id="businessName"
+                                name="business_name"
+                                placeholder="Ej. Barbería Demo"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="businessAddress">Dirección</label>
+                            <input
+                                type="text"
+                                id="businessAddress"
+                                name="address"
+                                placeholder="Ingresa la dirección de la barbería"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="minimumAdvance">Anticipación mínima (minutos)</label>
+                            <input
+                                type="number"
+                                id="minimumAdvance"
+                                name="minimum_advance_minutes"
+                                min="0"
+                                step="1"
+                                required
+                            >
+                            <small>Tiempo mínimo entre la reserva y el inicio de la cita.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cancellationLimit">Límite para cancelar o reprogramar (minutos)</label>
+                            <input
+                                type="number"
+                                id="cancellationLimit"
+                                name="cancellation_limit_minutes"
+                                min="0"
+                                step="1"
+                                required
+                            >
+                            <small>Tiempo mínimo antes de la cita para permitir cambios.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reminderMinutes">Recordatorio antes de la cita (minutos)</label>
+                            <input
+                                type="number"
+                                id="reminderMinutes"
+                                name="reminder_minutes"
+                                min="0"
+                                step="1"
+                                required
+                            >
+                            <small>Anticipación con la que se enviará el recordatorio al cliente.</small>
+                        </div>
+
+                        <div id="settingsMessage" class="message"></div>
+
+                        <button type="submit" id="saveSettingsButton">
+                            Guardar configuración
+                        </button>
+                    </form>
+                </section>
+
+                <section class="appointments-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Horarios de atención</h2>
+                            <p>Configura los días y horarios en los que atiende la barbería.</p>
+                        </div>
+                    </div>
+
+                    <div id="businessHoursContainer">
+                        <p>Cargando horarios...</p>
+                    </div>
+
+                    <div id="businessHoursMessage" class="message"></div>
+                </section>
+            </div>
+
+        </main>
+
+        <!-- VENTANA PARA REPROGRAMAR UNA CITA -->
+        <div id="rescheduleModal" class="modal-overlay" hidden>
+
+            <div class="modal-content">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Reprogramar cita</h2>
+                        <p>Selecciona la nueva fecha y hora de atención.</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="closeRescheduleButton"
+                        class="cancel-button"
+                    >
+                        Cerrar
+                    </button>
+                </div>
+
+                <form id="rescheduleForm">
+
+                    <input type="hidden" id="rescheduleAppointmentId">
+
+                    <div class="form-group">
+                        <label for="newAppointmentDate">Nueva fecha</label>
+                        <input type="date" id="newAppointmentDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newAppointmentTime">Nueva hora</label>
+                        <input type="time" id="newAppointmentTime" required>
+                    </div>
+
+                    <div id="rescheduleMessage" class="message"></div>
+
+                    <div class="modal-actions">
+
+                        <button type="submit" id="saveRescheduleButton">
+                            Guardar nueva fecha
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelRescheduleButton"
+                            class="cancel-button"
+                        >
+                            Volver
+                        </button>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT ORIGINAL -->
+    <script src="demo-api.js"></script>
+    <script src="app.js"></script>
+
+    <!-- ACCESO Y SALIDA DEL PANEL -->
+<script>
+    // INGRESAR AL PANEL
+    document.getElementById('enterPanelButton').addEventListener('click', function () {
+
+        document.getElementById('welcomeScreen').hidden = true;
+
+        document.getElementById('adminPanel').hidden = false;
+
+    });
+
+    // SALIR DEL PANEL
+    document.getElementById('exitPanelButton').addEventListener('click', function () {
+
+        document.getElementById('adminPanel').hidden = true;
+
+        document.getElementById('welcomeScreen').hidden = false;
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+    });
+</script>
+
+</body>
+</html>
